@@ -68,7 +68,7 @@ It links `core/AGENTS.md`, every `core/agents/*.md`, every `core/skills/<name>/`
 
 ## Plans
 
-`plan` writes one doc per feature to `docs/plans/<slug>.md` in the target repo. Requirements (`R`), acceptance checks (`A`), open questions (`Q`), and tasks (`T`) carry IDs so the plan and its review stay one line per fact. The `planner` agent enforces the doc-only rule: edits outside `docs/` are denied, and shell commands need approval.
+`plan` writes one doc per feature to `docs/plans/<slug>.md` in the target repo. Requirements (`R`), acceptance checks (`A`), open questions (`Q`), and tasks (`T`) carry IDs so the plan and its review stay one line per fact. The `planner` agent enforces the doc-only rule: edits outside `docs/` are denied, shell is limited to read-only inspection commands, and anything that writes or mutates state is denied.
 
 `implement` treats an existing plan doc as the contract and cites the `T`/`A` IDs it covered. Put `Plan: docs/plans/<slug>.md` in the commit message so `code-review` can find the spec without guessing.
 

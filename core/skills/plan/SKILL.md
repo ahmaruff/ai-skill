@@ -34,6 +34,7 @@ Verify a result, not a promise. Read `git diff <base>...HEAD` and the plan, then
 Scope is acceptance only: `A` items, nothing else. Standards findings belong to `code-review`, run by the main agent — don't reimplement its two-axis review here.
 
 - Evidence: a test that ran, command output, a file line. Reading the code is not evidence for a runtime claim.
+- You cannot run builds or tests — they write. Ask the user to run them and report the output; until then the check is `unverified`.
 - On the first pass, add `## Review`. One line per `A`: `ok`, `✗ <symptom>`, or `unverified <why>`.
 - Report only. You cannot edit code, so a failure gets reported, not patched.
 - `status: review` while checking; `done` only when every `A` is `ok` or an accepted amendment.
