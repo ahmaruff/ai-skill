@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sync this repo's skills, commands, and AGENTS.md into opencode's global config.
+# Sync this repo's skills, agents, commands, and AGENTS.md into opencode's global config.
 #
 # Usage:
 #   bin/sync.sh          create / refresh symlinks, prune stale ones
@@ -60,6 +60,11 @@ prune() {
 
 link "$REPO/core/AGENTS.md" "$DEST/AGENTS.md"
 
+for f in "$REPO"/core/agents/*.md; do
+  [[ -e "$f" ]] || continue
+  link "$f" "$DEST/agents/$(basename "$f")"
+done
+
 for dir in "$REPO"/core/skills/*/; do
   [[ -d "$dir" ]] || continue
   link "${dir%/}" "$DEST/skills/$(basename "$dir")"
@@ -70,6 +75,7 @@ for f in "$REPO"/core/command/*.md; do
   link "$f" "$DEST/command/$(basename "$f")"
 done
 
+prune "$DEST/agents"
 prune "$DEST/skills"
 prune "$DEST/command"
 

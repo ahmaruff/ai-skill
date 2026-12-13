@@ -20,6 +20,7 @@ The bias throughout: small, incremental changes; evidence over guesswork; explic
 
 - `explore` — map an unfamiliar codebase: entry points, data flow, conventions, gotchas
 - `implement` — pin the contract, test first, smallest change, verify, hand off the diff (includes refactoring)
+- `plan` — gather requirements, write a checkable plan doc, verify a result against it (docs only)
 
 ### Meta
 
@@ -32,6 +33,8 @@ The bias throughout: small, incremental changes; evidence over guesswork; explic
 ```text
 core/
 ├── AGENTS.md
+├── agents/
+│   └── planner.md    # docs-only agent: cannot edit outside docs/
 ├── skills/
 │   ├── code-review/
 │   ├── codebase-design/
@@ -41,6 +44,9 @@ core/
 │   ├── grill-with-docs/
 │   ├── grilling/
 │   ├── implement/
+│   ├── plan/
+│   │   ├── SKILL.md
+│   │   └── FORMAT.md # plan doc template + rules
 │   ├── research/
 │   └── wait-what/
 └── command/          # thin slash-command wrappers that load a skill
@@ -58,7 +64,11 @@ git clone git@github.com:ahmaruff/ai-skill.git ~/ai-skill
 ~/ai-skill/bin/sync.sh --check  # report drift; exit non-zero if out of sync
 ```
 
-It links `core/AGENTS.md`, every `core/skills/<name>/`, and every `core/command/*.md` into `~/.config/opencode/`. Set `OPENCODE_CONFIG_DIR` to target a different config directory. Restart opencode after syncing.
+It links `core/AGENTS.md`, every `core/agents/*.md`, every `core/skills/<name>/`, and every `core/command/*.md` into `~/.config/opencode/`. Set `OPENCODE_CONFIG_DIR` to target a different config directory. Restart opencode after syncing.
+
+## Plans
+
+`plan` writes one doc per feature to `docs/plans/<slug>.md` in the target repo. Requirements (`R`), acceptance checks (`A`), open questions (`Q`), and tasks (`T`) carry IDs so the plan and its review stay one line per fact. The `planner` agent enforces the doc-only rule: edits outside `docs/` are denied, and shell commands need approval.
 
 ## How to use
 
