@@ -11,6 +11,8 @@ You write the code; the user reviews the diff line by line and commits. Do not c
 
 State in one or two sentences what must change: input, observable output, error modes, and what must *not* change. If it is ambiguous or hides a design decision, resolve it first (`grilling`, or ask) — don't guess.
 
+If this work has a plan doc under `docs/plans/`, it is the contract: work its `T` items, honour `R` and `A`, and don't re-derive what it already pins. When it is wrong, amend it via `plan` rather than diverging silently.
+
 Find the seam: the smallest interface a test can call. If none exists, say so — that's a design finding.
 
 ## Small steps
@@ -30,4 +32,4 @@ When only structure moves and behavior stays fixed: add characterization tests t
 
 ## Hand off
 
-Show the diff (`git diff`) and state what changed, what it proves, and anything you deliberately left out. Leave commit and push to the user.
+Show the diff (`git diff`) and state what changed, what it proves, and anything you deliberately left out. Cite the plan IDs (`T1`, `A2`) you covered so the verify pass has something to check. Leave commit and push to the user.

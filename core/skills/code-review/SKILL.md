@@ -19,7 +19,7 @@ Mysterious Name · Duplicated Code · Feature Envy · Data Clumps · Primitive O
 
 ## Axis 2 — Spec
 
-Locate the spec via commit issue refs → user path → `docs/`, `specs/`, `.scratch/`. If none, skip this axis and say so. Report missing/partial requirements, scope creep, and wrong implementations, quoting the spec line.
+Locate the spec: a `Plan: docs/plans/<slug>.md` commit trailer wins; otherwise commit issue refs → user path → `docs/plans/`, `docs/`, `specs/`, `.scratch/`. If none, skip this axis and say so. Report missing/partial requirements, scope creep, and wrong implementations, quoting the spec line or ID.
 
 ## Report
 

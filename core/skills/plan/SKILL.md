@@ -7,6 +7,8 @@ description: "Gather requirements, write a checkable plan doc, and verify delive
 
 One document per feature: `docs/plans/<slug>.md`. Read `FORMAT.md` in this skill's directory before writing. You do not write or fix code; anything that needs code becomes a task.
 
+If you are not running as the `planner` agent, stop and tell the user to switch. The rule above is enforced by that agent's permissions; without them it is only a promise.
+
 ## Elicit
 
 Make every requirement testable before writing anything down. Interview in rounds (`grilling`): ask the whole frontier at once, each question with your recommended answer, then wait.
@@ -29,6 +31,8 @@ Set `status: draft` while eliciting. `ready` only when the user has confirmed th
 
 Verify a result, not a promise. Read `git diff <base>...HEAD` and the plan, then check each `A` against evidence.
 
+Scope is acceptance only: `A` items, nothing else. Standards findings belong to `code-review`, run by the main agent — don't reimplement its two-axis review here.
+
 - Evidence: a test that ran, command output, a file line. Reading the code is not evidence for a runtime claim.
 - On the first pass, add `## Review`. One line per `A`: `ok`, `✗ <symptom>`, or `unverified <why>`.
 - Report only. You cannot edit code, so a failure gets reported, not patched.
@@ -37,3 +41,5 @@ Verify a result, not a promise. Read `git diff <base>...HEAD` and the plan, then
 ## Amend
 
 After freeze, never silently edit an `R` or `A`. Add `A9 (amends A2)` and a `Log` line saying why. If it changes what is being built, put the renegotiation to the user first.
+
+A `Q` that settles a hard-to-reverse trade-off also earns an ADR (`domain-modeling`): the plan records what, the ADR records why.

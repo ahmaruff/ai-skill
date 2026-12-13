@@ -64,11 +64,13 @@ git clone git@github.com:ahmaruff/ai-skill.git ~/ai-skill
 ~/ai-skill/bin/sync.sh --check  # report drift; exit non-zero if out of sync
 ```
 
-It links `core/AGENTS.md`, every `core/agents/*.md`, every `core/skills/<name>/`, and every `core/command/*.md` into `~/.config/opencode/`. Set `OPENCODE_CONFIG_DIR` to target a different config directory. Restart opencode after syncing.
+It links `core/AGENTS.md`, every `core/agents/*.md`, every `core/skills/<name>/`, and every `core/command/*.md` into `~/.config/opencode/`. Set `OPENCODE_CONFIG_DIR` to target a different config directory. Run `/reload` after syncing or editing: the watcher may not follow these symlinks.
 
 ## Plans
 
 `plan` writes one doc per feature to `docs/plans/<slug>.md` in the target repo. Requirements (`R`), acceptance checks (`A`), open questions (`Q`), and tasks (`T`) carry IDs so the plan and its review stay one line per fact. The `planner` agent enforces the doc-only rule: edits outside `docs/` are denied, and shell commands need approval.
+
+`implement` treats an existing plan doc as the contract and cites the `T`/`A` IDs it covered. Put `Plan: docs/plans/<slug>.md` in the commit message so `code-review` can find the spec without guessing.
 
 ## How to use
 

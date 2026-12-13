@@ -24,4 +24,4 @@ Give each sub-agent the repo root, its axis, the question, and a word cap. Requi
 
 ## Map
 
-Write to one Markdown file (repo convention, else pick a path): start-here files, flow with `file:line`, conventions to imitate, gotchas, open questions. Then answer the question in chat and point at the map — don't paste it.
+Write to one Markdown file (`docs/maps/<topic>.md`, unless the repo keeps these elsewhere): start-here files, flow with `file:line`, conventions to imitate, gotchas, open questions. Then answer the question in chat and point at the map — don't paste it.
