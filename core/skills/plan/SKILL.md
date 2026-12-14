@@ -11,12 +11,11 @@ If you are not running as the `planner` agent, stop and tell the user to switch.
 
 ## Elicit
 
-Make every requirement testable before writing anything down. Interview in rounds (`grilling`): ask the whole frontier at once, each question with your recommended answer, then wait.
+Interview with `grilling` — it owns the rounds, the frontier, and the fact/decision split. What follows is what makes a requirement *testable*.
 
 - Ask for observable behaviour, not implementation: what must be true when this is done?
 - Push vague words — fast, simple, clean, robust — into a number, a case, or a command.
 - Ask for the failure case and the boundary: empty input, huge input, wrong permissions.
-- Facts are yours to look up; dispatch `explore`. Decisions are the user's to make.
 - A question the user can't answer becomes a `Q` blocking an `R`, never an invented requirement.
 
 Stop when every `R` has an `A` someone could run, and the non-goals are written down.

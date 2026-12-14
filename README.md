@@ -14,13 +14,14 @@ The bias throughout: small, incremental changes; evidence over guesswork; explic
 - `domain-modeling` — sharpen terms in `GLOSSARY.md`, record decisions as ADRs
 - `research` — gather evidence from primary sources into Markdown
 - `grilling` — stress-test a plan by interviewing the user
-- `grill-with-docs` — grilling + domain-modeling in one pass
+- `grill-with-docs` — grilling + domain-modeling in one pass; catches drift, overspec, and scope creep
 
 ### Do
 
 - `explore` — map an unfamiliar codebase: entry points, data flow, conventions, gotchas
 - `implement` — pin the contract, test first, smallest change, verify, hand off the diff (includes refactoring)
 - `plan` — gather requirements, write a checkable plan doc, verify a result against it (docs only)
+- `spec` — write a small, checkable GitHub issue and mirror it in `docs/specs/` (docs + issues only)
 
 ### Meta
 
@@ -34,7 +35,8 @@ The bias throughout: small, incremental changes; evidence over guesswork; explic
 core/
 ├── AGENTS.md
 ├── agents/
-│   └── planner.md    # docs-only agent: cannot edit outside docs/
+│   ├── planner.md    # docs-only agent: cannot edit outside docs/
+│   └── scribe.md     # docs + gh issues only: cannot edit outside docs/
 ├── skills/
 │   ├── code-review/
 │   ├── codebase-design/
@@ -48,6 +50,9 @@ core/
 │   │   ├── SKILL.md
 │   │   └── FORMAT.md # plan doc template + rules
 │   ├── research/
+│   ├── spec/
+│   │   ├── SKILL.md
+│   │   └── FORMAT.md # issue body template + rules
 │   └── wait-what/
 └── command/          # thin slash-command wrappers that load a skill
 ```
@@ -71,6 +76,10 @@ It links `core/AGENTS.md`, every `core/agents/*.md`, every `core/skills/<name>/`
 `plan` writes one doc per feature to `docs/plans/<slug>.md` in the target repo. Requirements (`R`), acceptance checks (`A`), open questions (`Q`), and tasks (`T`) carry IDs so the plan and its review stay one line per fact. The `planner` agent enforces the doc-only rule: edits outside `docs/` are denied, shell is limited to read-only inspection commands, and anything that writes or mutates state is denied.
 
 `implement` treats an existing plan doc as the contract and cites the `T`/`A` IDs it covered. Put `Plan: docs/plans/<slug>.md` in the commit message so `code-review` can find the spec without guessing.
+
+## Issues
+
+`spec` (running as the `scribe` agent) files small, checkable issues on GitHub with `gh` and mirrors them into `docs/specs/` — one body file per issue plus an index at `docs/specs/index.md`. The tracker is the source of truth; the mirror is the local registry. An issue holds one outcome and runnable acceptance checks; when it outgrows that (more than ~3 tasks, frozen requirements, an ADR), `spec` hands it to `plan` and links the plan doc back into the issue. GitLab would slot in later as the same shape via `glab`.
 
 ## How to use
 

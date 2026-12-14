@@ -17,6 +17,7 @@
 Match the repo's existing convention. Otherwise use these defaults, and don't invent a second location for the same kind of note.
 
 - `docs/plans/<slug>.md` — feature contract (`plan`)
+- `docs/specs/<slug>.md` + `docs/specs/index.md` — issue mirror (`spec`)
 - `docs/adr/NNNN-slug.md` — decisions (`domain-modeling`)
 - `docs/research/<topic>.md` — findings with sources (`research`)
 - `docs/maps/<topic>.md` — codebase map (`explore`)
