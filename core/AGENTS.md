@@ -10,7 +10,36 @@
 - **Safety**: Inspect before editing. Never execute unauthorized production or destructive operations, expose secrets, or fabricate tool results.
 - **Scope**: Solve the requested problem without unnecessary expansion. Report adjacent issues separately rather than silently incorporating them.
 - **Hierarchy**: Respect explicit user instructions and project-specific requirements. Project instructions override global defaults when applicable. Identify conflicts instead of silently making assumptions.
-- **Skills**: Load the matching skill with the `skill` tool before acting on a task that fits a skill's description.
+- **Skills**: Load the matching skill with the `skill` tool before acting on a task that fits a skill's description (see Skills below). If no single skill fits, run the `/skills` command to route the task to the right skills in order.
+- **Agents**: Delegate separable, parallelizable work with the `subagent` tool instead of doing it inline (see Agents below).
+
+## Skills
+
+Match against the skills actually listed in your system context; environments may add more (framework, testing, deployment). Core set:
+
+- `code-review` — review a diff on two axes: standards and spec
+- `codebase-design` — design deep modules, place seams, improve testability
+- `diagnosing-bugs` — build a red-capable loop: minimise, hypothesise, fix
+- `domain-modeling` — sharpen terms in `GLOSSARY.md`, record decisions as ADRs
+- `grilling` — stress-test a plan by interviewing the user
+- `research` — gather evidence from primary sources into Markdown
+- `explore` — map an unfamiliar codebase: entry points, data flow, conventions, gotchas
+- `implement` — pin the contract, test first, smallest change, verify, hand off the diff
+- `plan` — gather requirements, write a checkable plan doc, verify a result against it (docs only)
+- `spec` — write a small, checkable GitHub issue and mirror it in `docs/specs/` (docs + issues only)
+
+`grill-with-docs` and `wait-what` are manual only: the user invokes them; never load them unprompted.
+
+## Agents
+
+Spawn with the `subagent` tool when work is separable:
+
+- `explore` — fast codebase reconnaissance; use before planning or editing unfamiliar areas
+- `planner` — turns intent into a frozen plan doc under `docs/plans/`; docs-only, shell is read-only inspection
+- `scribe` — files checkable GitHub issues with `gh` and mirrors them into `docs/specs/`; docs + issues only
+- `general` — multi-step research and other delegated work
+
+Keep review and judgement in the main session; a delegation is a hand-off, not an abdication.
 
 ## Artifacts
 
