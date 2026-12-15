@@ -35,8 +35,9 @@ The bias throughout: small, incremental changes; evidence over guesswork; explic
 core/
 ├── AGENTS.md
 ├── agents/
-│   ├── planner.md    # docs-only agent: cannot edit outside docs/
-│   └── scribe.md     # docs + gh issues only: cannot edit outside docs/
+│   ├── implementor.md # code-writing agent: tested changes, no commit/push
+│   ├── planner.md     # docs-only agent: cannot edit outside docs/
+│   └── scribe.md      # docs + gh issues only: cannot edit outside docs/
 ├── skills/
 │   ├── code-review/
 │   ├── codebase-design/
@@ -71,15 +72,25 @@ git clone git@github.com:ahmaruff/ai-skill.git ~/ai-skill
 
 It links `core/AGENTS.md`, every `core/agents/*.md`, every `core/skills/<name>/`, and every `core/command/*.md` into `~/.config/opencode/`. Set `OPENCODE_CONFIG_DIR` to target a different config directory. Run `/reload` after syncing or editing: the watcher may not follow these symlinks.
 
+## Agents
+
+`build` is OpenCode's built-in default coding agent. The custom agents split the other roles:
+
+- `planner` — plan docs only; edits outside `docs/` are denied, shell is limited to read-only inspection commands plus `gh issue create`, and anything else that writes or mutates state is denied.
+- `scribe` — docs and GitHub issues only; `gh` is limited to issue/label commands.
+- `implementor` — explicit code-writing counterpart to `planner` and `scribe`; same broad tool access as `build`, but denies `git commit`, `git push`, and `gh pr create`.
+
+Run `/plan` and `/spec` as `planner`/`scribe`, then switch back to `build` (default) or `implementor` for code. Skills are task procedures, not agent identities: once you switch agents, the new agent's prompt and permissions govern the session.
+
 ## Plans
 
 `plan` writes one doc per feature to `docs/plans/<slug>.md` in the target repo. Requirements (`R`), acceptance checks (`A`), open questions (`Q`), and tasks (`T`) carry IDs so the plan and its review stay one line per fact. The `planner` agent enforces the doc-only rule: edits outside `docs/` are denied, shell is limited to read-only inspection commands, and anything that writes or mutates state is denied.
 
-`implement` treats an existing plan doc as the contract and cites the `T`/`A` IDs it covered. Put `Plan: docs/plans/<slug>.md` in the commit message so `code-review` can find the spec without guessing.
+`implement` treats an existing plan doc as the contract and cites the `T`/`A` IDs it covered. Put `Plan: docs/plans/<slug>.md` in the commit message so `code-review` can find the spec without guessing. Run `implement` in `build` (default) or `implementor`.
 
 ## Issues
 
-`spec` (running as the `scribe` agent) files small, checkable issues on GitHub with `gh` and mirrors them into `docs/specs/` — one body file per issue plus an index at `docs/specs/index.md`. The tracker is the source of truth; the mirror is the local registry. An issue holds one outcome and runnable acceptance checks; when it outgrows that (more than ~3 tasks, frozen requirements, an ADR), `spec` hands it to `plan` and links the plan doc back into the issue. GitLab would slot in later as the same shape via `glab`.
+`spec` (running as the `scribe` agent) files small, checkable issues on GitHub with `gh` and mirrors them into `docs/specs/` — one body file per issue plus an index at `docs/specs/index.md`. The tracker is the source of truth; the mirror is the local registry. An issue holds one outcome and runnable acceptance checks; when it outgrows that (more than ~3 tasks, frozen requirements, an ADR), `spec` hands it to `plan` (`planner` agent) and links the plan doc back into the issue. Code changes belong to `build` or `implementor`, not `scribe`. GitLab would slot in later as the same shape via `glab`.
 
 ## How to use
 

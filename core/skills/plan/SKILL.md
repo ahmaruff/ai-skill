@@ -1,13 +1,13 @@
 ---
 name: plan
-description: "Gather requirements, write a checkable plan doc, and verify delivered work against it. Use when the user wants to plan a feature, clarify what to build, or check a result against its spec. Writes docs, never code."
+description: "Gather requirements, write a checkable plan doc, and verify delivered work against it. Use when the user wants to plan a feature, clarify what to build, or check a result against its spec. Run as the planner agent; code work belongs to build or implementor."
 ---
 
 # Plan
 
-One document per feature: `docs/plans/<slug>.md`. Read `FORMAT.md` in this skill's directory before writing. You do not write or fix code; anything that needs code becomes a task.
+One document per feature: `docs/plans/<slug>.md`. Read `FORMAT.md` in this skill's directory before writing. While running the plan procedure you do not write or fix code; anything that needs code becomes a task.
 
-If you are not running as the `planner` agent, stop and tell the user to switch. The rule above is enforced by that agent's permissions; without them it is only a promise.
+This skill is a task procedure, not an agent identity. It governs plan work only. If the user asks for implementation, or has switched to `build`/`implementor`, stop applying this skill and let that agent take over — do not refuse code work because this skill was loaded earlier. Doc-only enforcement requires the `planner` agent; if an operation is denied, tell the user to switch to `planner` (or switch to `build`/`implementor` for code work).
 
 ## Elicit
 
@@ -33,9 +33,9 @@ Verify a result, not a promise. Read `git diff <base>...HEAD` and the plan, then
 Scope is acceptance only: `A` items, nothing else. Standards findings belong to `code-review`, run by the main agent — don't reimplement its two-axis review here.
 
 - Evidence: a test that ran, command output, a file line. Reading the code is not evidence for a runtime claim.
-- You cannot run builds or tests — they write. Ask the user to run them and report the output; until then the check is `unverified`.
+- Under `planner` you cannot run builds or tests — they write. Ask the user to run them and report the output; until then the check is `unverified`.
 - On the first pass, add `## Review`. One line per `A`: `ok`, `✗ <symptom>`, or `unverified <why>`.
-- Report only. You cannot edit code, so a failure gets reported, not patched.
+- Under `planner`, report only: you cannot edit code, so a failure gets reported, not patched. To fix it, switch to `build` or `implementor`.
 - `status: review` while checking; `done` only when every `A` is `ok` or an accepted amendment.
 
 ## Amend

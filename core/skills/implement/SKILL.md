@@ -1,11 +1,13 @@
 ---
 name: implement
-description: "Write or change code: pin the contract, test first, make the smallest change, verify, hand off the diff. Use when the user asks to build, add, implement, fix, refactor, or clean up code."
+description: "Write or change code: pin the contract, test first, make the smallest change, verify, hand off the diff. Use when the user asks to build, add, implement, fix, refactor, or clean up code; runs in build (default) or implementor."
 ---
 
 # Implement
 
 You write the code; the user reviews the diff line by line and commits. Do not commit, push, or open a PR.
+
+Run this in the default `build` agent or `implementor`. If this conversation previously loaded `plan` or `spec`, those govern docs/issue work only; they do not block implementation once the user switches to `build` or `implementor`.
 
 ## Contract first
 

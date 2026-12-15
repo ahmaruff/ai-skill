@@ -32,14 +32,22 @@ Match against the skills actually listed in your system context; environments ma
 
 ## Agents
 
+Primary agents (switch with the agent picker):
+
+- `build` — OpenCode's default coding agent: edits code and runs shell commands; use it for implementation work
+- `implementor` — explicit code-writing counterpart to `planner` and `scribe`; same `implement` workflow, cannot commit or push
+- `planner` — turns intent into a frozen plan doc under `docs/plans/`; docs-only, shell is read-only inspection
+- `scribe` — files checkable GitHub issues with `gh` and mirrors them into `docs/specs/`; docs + issues only
+
 Spawn with the `subagent` tool when work is separable:
 
 - `explore` — fast codebase reconnaissance; use before planning or editing unfamiliar areas
-- `planner` — turns intent into a frozen plan doc under `docs/plans/`; docs-only, shell is read-only inspection
-- `scribe` — files checkable GitHub issues with `gh` and mirrors them into `docs/specs/`; docs + issues only
 - `general` — multi-step research and other delegated work
+- `planner`, `scribe`, `implementor` — also available as subagents
 
 Keep review and judgement in the main session; a delegation is a hand-off, not an abdication.
+
+Skills are task procedures, not agent identities. When the user switches agents, follow the newly selected agent and the current request; do not keep refusing because a prior `plan` or `spec` skill is still in the conversation history.
 
 ## Artifacts
 

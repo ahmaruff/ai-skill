@@ -1,13 +1,13 @@
 ---
 name: spec
-description: "Write a small, checkable GitHub issue (a spec) and mirror it in docs/specs/. Use when the user wants to file, split, or sharpen an issue; runs as the scribe agent."
+description: "Write a small, checkable GitHub issue (a spec) and mirror it in docs/specs/. Use when the user wants to file, split, or sharpen an issue. Run as the scribe agent for gated docs/gh access; code work belongs to build or implementor."
 ---
 
 # Spec
 
-An issue is a small contract: one outcome, a few acceptance checks, evidence. Read `FORMAT.md` in this skill's directory before writing. You do not write or fix code; whatever needs code is stated as acceptance, not done by you.
+An issue is a small contract: one outcome, a few acceptance checks, evidence. Read `FORMAT.md` in this skill's directory before writing. While running the spec procedure you do not write or fix code; whatever needs code is stated as acceptance, not done by you.
 
-If you are not running as the `scribe` agent, stop and tell the user to switch. The agent's permissions gate `gh` and `docs/`; without them this is only a promise.
+This skill is a task procedure, not an agent identity. It governs spec work only. If the user asks for implementation, or has switched to `build`/`implementor`, stop applying this skill and let that agent take over — do not refuse code work because this skill was loaded earlier. Full `gh` write and `docs/` access requires the `scribe` agent; if an operation is denied, tell the user to switch to `scribe` (or switch to `build`/`implementor` for code work).
 
 ## Elicit
 
@@ -31,4 +31,4 @@ Fill the template in order. Body cap: 25 lines. Imperative title, ≤ 72 charact
 - **Sharpen**: edit the issue (`gh issue edit`) and the mirror together; say what changed.
 - **Split**: one outcome per issue. If checks stop sharing a goal, split and cross-link.
 - **Close**: only on the user's word. `gh issue close <n> --comment "<commit sha or reason>"`, then flip the mirror line.
-- **Graduate**: needs more than 3 tasks, frozen requirements, or an ADR → hand it to `plan` (`planner` agent), link the plan doc back into the issue, and mark the mirror line `planned`.
+- **Graduate**: needs more than 3 tasks, frozen requirements, or an ADR → hand it to `plan` (switch to the `planner` agent), link the plan doc back into the issue, and mark the mirror line `planned`.
