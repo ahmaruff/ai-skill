@@ -36,6 +36,7 @@ core/
 ├── AGENTS.md
 ├── agents/
 │   ├── implementor.md # code-writing agent: tested changes, no commit/push
+│   ├── mentor.md      # senior-mentor agent: discusses concepts, guides tasks, writes no code
 │   ├── planner.md     # docs-only agent: cannot edit outside docs/
 │   └── scribe.md      # docs + gh issues only: cannot edit outside docs/
 ├── skills/
@@ -79,6 +80,7 @@ It links `core/AGENTS.md`, every `core/agents/*.md`, every `core/skills/<name>/`
 - `planner` — plan docs only; edits outside `docs/` are denied, shell is limited to read-only inspection commands plus `gh issue create`, and anything else that writes or mutates state is denied.
 - `scribe` — docs and GitHub issues only; `gh` is limited to issue/label commands.
 - `implementor` — explicit code-writing counterpart to `planner` and `scribe`; same broad tool access as `build`, but denies `git commit`, `git push`, and `gh pr create`.
+- `mentor` — senior-engineer mentor: explains concepts Socratically and guides tasks step by step; edits are denied and shell is ask-only, so you write the code and it reviews.
 
 Run `/plan` and `/spec` as `planner`/`scribe`, then switch back to `build` (default) or `implementor` for code. Skills are task procedures, not agent identities: once you switch agents, the new agent's prompt and permissions govern the session.
 
